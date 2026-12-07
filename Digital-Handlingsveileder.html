@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Enkel og konkret handlingsveileder for ansatte som oppdager eller opplever en mulig digital sikkerhetshendelse.">
+<title>Hva gjør jeg nå? | Handlingsveileder for ansatte</title>
+<style>
+:root{--navy:#122b40;--deep:#0e2538;--blue:#2d6179;--teal:#216e69;--mint:#d7eae5;--ink:#243849;--muted:#566c7b;--border:#d9e3e8;--paper:#f5f8f9;--white:#fff;--light:#eef4f6;--sage:#e8f4ef;--line:#c8d8df;--orange:#985724;--orangeBg:#fff4e8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}
+button,input{font:inherit}
+a{color:var(--blue)}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d38d2f;outline-offset:3px}
+.skip{position:absolute;left:10px;top:-60px;background:white;color:var(--navy);padding:10px;z-index:10}.skip:focus{top:10px}
+.shell{max-width:1160px;margin:auto;padding:0 26px}
+.top{background:#fff;border-bottom:1px solid var(--border)}
+.topline{min-height:74px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.identity{display:flex;align-items:center;gap:13px;font-size:15px;font-weight:800;letter-spacing:.01em;color:var(--navy)}
+.shield{width:42px;height:44px;flex:none;color:var(--blue)}
+.identity small{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.righttag{font-size:12px;color:var(--muted);font-weight:650;text-align:right}
+.hero{background:linear-gradient(116deg,#102b40 0%,#174557 75%,#1c5559 100%);color:white;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-140px;top:-200px;width:480px;height:480px;border-radius:50%;border:1px solid #ffffff18;box-shadow:0 0 0 72px #ffffff08,0 0 0 150px #ffffff05;pointer-events:none}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:28px;padding-top:49px;padding-bottom:53px}
+.eyebrow{font-size:12px;letter-spacing:.15em;color:#a9d9d2;text-transform:uppercase;font-weight:800;margin:0 0 12px}
+h1{font-size:clamp(39px,5vw,61px);line-height:1.06;letter-spacing:-.04em;margin:0 0 17px;font-weight:820}
+.hero-copy{font-size:18px;max-width:680px;margin:0;color:#dcebef}
+.hero-copy strong{color:#fff}
+.hero-mini{background:#ffffff10;border:1px solid #ffffff30;border-radius:16px;padding:23px 25px;align-self:center}
+.hero-mini .minitop{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c1e0db;font-weight:800;margin:0 0 14px}
+.hero-mini ol{padding-left:21px;margin:0}.hero-mini li{padding:5px 0;color:#f2f7f8;font-size:15px}.hero-mini li::marker{font-weight:800;color:#a6dfcb}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 298px;gap:27px;padding-top:30px;padding-bottom:45px;align-items:start}
+h2{font-size:25px;letter-spacing:-.03em;line-height:1.2;margin:0 0 9px;color:var(--navy)}
+h3{font-size:16px;line-height:1.3;margin:0 0 12px;color:var(--navy)}
+p{margin:0 0 13px}
+.intro{margin:0 0 20px;color:var(--muted)}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border:1px solid var(--navy);border-radius:10px;background:var(--navy);color:white;font-weight:750;font-size:14px}
+.btn:hover{background:#25465b}
+.btn.ghost{background:white;color:var(--navy);border-color:#bed1d9}.btn.ghost:hover{background:#eaf2f5}
+.btn svg{width:16px;height:16px}
+.searchrow{position:relative;margin:19px 0 15px}
+.searchrow svg{position:absolute;width:20px;left:15px;top:14px;color:#67808e}
+.searchrow input{width:100%;border:1px solid #bfced6;border-radius:11px;background:white;padding:13px 15px 13px 45px;font-size:15px;color:var(--navy)}
+.searchrow input::placeholder{color:#667988}
+.count{font-size:13px;color:var(--muted);margin:0 0 12px}
+.group{display:grid;gap:12px}
+.incident{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 4px 20px #153b4e08;break-inside:avoid}
+.incident[open]{border-color:#b7d0d1;box-shadow:0 8px 24px #153b4e11}
+.incident summary{padding:17px 20px;display:flex;align-items:center;gap:14px;list-style:none;cursor:pointer;min-height:83px}
+.incident summary::-webkit-details-marker{display:none}
+.summaryIcon{width:47px;height:47px;border-radius:13px;background:#e6eff3;color:#24546d;display:grid;place-items:center;flex:none;font-weight:900;font-size:20px}
+.summaryIcon.warn{background:#fff2e7;color:#92562d}
+.summaryIcon.safe{background:#e4f2e9;color:#226c54}
+.sumText{flex:1;min-width:0}.sumText strong{display:block;color:var(--navy);font-size:16px;line-height:1.3}.sumText small{display:block;color:#5a6f7f;font-size:13px;margin-top:4px;line-height:1.4}
+.chev{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#edf3f5;color:#416578;flex:none;transition:transform .18s}.incident[open] .chev{transform:rotate(180deg)}
+.incident-content{border-top:1px solid var(--border);padding:20px 24px 23px;background:linear-gradient(180deg,#fafdfe,#fff 80px)}
+.now{border-left:4px solid var(--teal);background:#eaf4f1;border-radius:0 8px 8px 0;padding:11px 15px;margin-bottom:19px;font-size:14px}
+.now strong{color:#145947}
+.incident-content h4{color:var(--navy);font-size:14px;text-transform:uppercase;letter-spacing:.09em;margin:0 0 10px}
+.steps{counter-reset:step;list-style:none;padding:0;margin:0 0 16px}
+.steps li{counter-increment:step;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;margin:0 0 13px;font-size:14px;line-height:1.55}
+.steps li:before{content:counter(step);width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#d9ece8;color:#185b50;font-weight:850;font-size:13px}
+.steps strong{color:var(--navy)}
+.note{background:var(--orangeBg);border:1px solid #efdbca;border-radius:9px;padding:11px 14px;font-size:13px;color:#65472e}
+.note strong{color:#8c4d1f}
+.side{position:sticky;top:16px;display:grid;gap:17px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:21px;box-shadow:0 6px 24px #153b4e08}
+.panel.emphasis{background:#edf7f2;border-color:#c5dfd0}
+.panel p,.panel li{font-size:14px;color:#405666}
+.panel li{margin-bottom:7px}
+.contacts{margin:0;padding:0;list-style:none}.contacts li{padding:12px 0;border-bottom:1px solid #dce6e7}.contacts li:last-child{border:0;padding-bottom:0}
+.contacts strong{display:block;color:var(--navy);font-size:13px}.contacts span{display:block;color:#586e7a;font-size:13px;margin-top:3px;overflow-wrap:anywhere}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;background:#f2f5f7;border-radius:40px;font-size:11px;color:#526e7d;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:9px}
+.footer{border-top:1px solid var(--border);background:#fff;color:#657884;padding:21px 0 35px;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer a{color:#376d7d}
+.empty{display:none;padding:22px;border:1px dashed #9db6c1;border-radius:11px;color:var(--muted);background:white}
+.print-sheet{display:none}
+/* Mobile */
+@media(max-width:890px){.hero-inner{grid-template-columns:1fr}.hero-mini{max-width:520px}.main{grid-template-columns:1fr}.side{position:static;grid-template-columns:1fr 1fr}.righttag{display:none}}
+@media(max-width:620px){.shell{padding-left:16px;padding-right:16px}.topline{min-height:67px}.hero-inner{padding-top:38px;padding-bottom:38px}.hero-mini{display:none}.main{gap:25px;padding-top:22px}.side{grid-template-columns:1fr}.incident summary{padding:14px}.incident-content{padding:16px}.summaryIcon{width:40px;height:40px;font-size:17px}.sumText strong{font-size:15px}.sumText small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chev{transition:none}}
+/* Separate compact print handout */
+@page{size:A4;margin:11mm}
+@media print{
+ html,body{margin:0;background:white!important;font:10.2pt/1.35 Arial,sans-serif;color:#122b40}
+ .top,.hero,.main,.footer,.skip{display:none!important}
+ .print-sheet{display:block!important}
+ .print-head{border-bottom:2pt solid #2a6575;padding:0 0 8px;margin-bottom:11px}
+ .print-head h1{font-size:23pt;line-height:1;margin:0 0 5px}
+ .print-head p{font-size:10.2pt;margin:0;color:#415c6b}
+ .print-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .print-card{border:1pt solid #cbd8de;border-radius:5px;padding:9px;break-inside:avoid;page-break-inside:avoid}
+ .print-card h3{font-size:11.2pt;margin:0 0 5px;color:#15354c}
+ .print-card p{font-size:9.7pt;line-height:1.3;margin:0}
+ .print-alert{margin-top:12px;border-left:4pt solid #2e7668;padding:7px 10px;background:#e9f5ef;break-inside:avoid}
+ .print-contacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;font-size:9.8pt}
+ .print-contacts div{border:1px solid #cbd8de;padding:8px;border-radius:4px}
+ .print-foot{font-size:8pt;color:#65747a;margin-top:9px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#hendelser">Hopp til hendelsene</a>
+<header class="top"><div class="shell topline"><div class="identity"><svg class="shield" viewBox="0 0 48 54" fill="none" aria-hidden="true"><path d="M24 3 43 10v16c0 12-8 20-19 25C13 46 5 38 5 26V10L24 3Z" stroke="currentColor" stroke-width="2.5"/><path d="m15 27 6 6 13-14" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TRYGG DIGITAL HVERDAG<small>Praktisk handlingsveileder</small></span></div><div class="righttag">DRI119 · Produkt 2<br>Konsept for ansatte</div></div></header>
+<section class="hero" aria-labelledby="tittel"><div class="shell hero-inner"><div><p class="eyebrow">Gjenkjenn · Handle · Meld fra</p><h1 id="tittel">Hva gjør jeg nå?</h1><p class="hero-copy">Usikker på en e-post, en innlogging eller noe du allerede har gjort? <strong>Velg situasjonen under.</strong> Du får konkrete steg å følge, uten vanskelige IT-uttrykk.</p></div><aside class="hero-mini"><p class="minitop">Tre ting å huske</p><ol><li><strong>Stopp opp.</strong> Ikke gjør mer før du har sjekket.</li><li><strong>Ta kontakt.</strong> Du trenger ikke være helt sikker.</li><li><strong>Fortell hva som skjedde.</strong> Rask beskjed kan begrense skaden.</li></ol></aside></div></section>
+<main class="shell main" id="hendelser">
+ <section aria-labelledby="h2-hendelser">
+  <span class="badge">Velg en situasjon</span><h2 id="h2-hendelser">Hva har skjedd?</h2><p class="intro">Trykk på situasjonen som passer best. Hvis du er i tvil, velg den som ligner mest, eller kontakt IT/sikkerhetsansvarlig direkte.</p>
+  <div class="actions"><button class="btn" id="printBtn" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>Skriv ut handlingskort</button><button type="button" class="btn ghost" id="openAll">Vis alle tiltak</button><button type="button" class="btn ghost" id="closeAll">Lukk alle</button></div>
+  <div class="searchrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><label class="sr-only" for="search">Søk i hendelser</label><input id="search" type="search" autocomplete="off" placeholder="Søk etter f.eks. passord, lenke eller telefon"></div>
+  <p class="count" id="visibleCount" aria-live="polite">8 situasjoner tilgjengelig</p>
+  <div class="group" id="incidents">
+   <details class="incident" data-keywords="epost sms phishing qr lenke mistenkelig vedlegg melding avsender"><summary><span class="summaryIcon" aria-hidden="true">✉</span><span class="sumText"><strong>Jeg har fått en mistenkelig e-post eller SMS</strong><small>En uventet lenke, et vedlegg eller en beskjed som haster</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="incident-content"><div class="now"><strong>Gjør dette først:</strong> Ikke trykk på lenken, åpne vedlegget eller svar på meldingen.</div><h4>Steg for steg</h4><ol class="steps"><li><span><strong>Stopp opp.</strong> Ikke logg inn, betal eller oppgi opplysninger fra meldingen.</span></li><li><span><strong>Undersøk avsenderen.</strong> Ser adressen eller telefonnummeret riktig ut? Husk at avsendernavn og språk kan forfalskes.</span></li><li><span><strong>Kontroller via en kjent kanal.</strong> Åpne virksomhetens vanlige portal selv, eller kontakt avsenderen på et nummer du allerede kjenner – ikke nummeret i den mistenkelige meldingen.</span></li><li><span><strong>Rapporter mistanken.</strong> Bruk virksomhetens rapporteringsfunksjon eller ta kontakt med IT/sikkerhetsansvarlig. Oppgi tidspunkt og hvem meldingen utgir seg for å være fra.</span></li><li><span><strong>Følg interne rutiner.</strong> Ikke videresend meldingen med aktive lenker til kolleger, og ikke slett spor før du har fått beskjed.</span></li></ol><div class="note"><strong>Husk:</strong> En velformulert melding kan være svindel. KI kan gjøre språk, avsenderstil og innhold overbevisende.</div></div></details>
+   <details class="incident" data-keywords="klikket lenke nettside phishing åpnet side nedlasting"><summary><span class="summaryIcon warn" aria-hidden="true">↗</span><span class="sumText"><strong>Jeg har klikket på en mistenkelig lenke</strong><small>Du har åpnet en side og er redd for å ha gjort noe feil</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="incident-content"><div class="now"><strong>Gjør dette først:</strong> Stopp videre aktivitet på siden og si fra til IT/sikkerhetsansvarlig så raskt som mulig.</div><h4>Steg for steg</h4><ol class="steps"><li><span><strong>Ikke gjør mer på siden.</strong> Ikke skriv inn passord, ikke last ned filer og ikke godkjenn eventuelle forespørsler.</span></li><li><span><strong>Kontakt IT med en gang.</strong> Fortell at du har klikket, selv om du ikke ser noe galt. Du trenger ikke vite om lenken var farlig.</span></li><li><span><strong>Beskriv hva som skjedde.</strong> Hvilken melding kom lenken fra, når klikket du, og åpnet du eller lastet du ned noe?</span></li><li><span><strong>Fortell hvis du oppga noe.</strong> Si tydelig ifra dersom du skrev inn passord, engangskoder, betalings- eller personopplysninger. Da trengs egne tiltak.</span></li><li><span><strong>Følg IT-avdelingens råd.</strong> Ikke forsøk å rydde opp ved å slette spor, reinstallere programmer eller slå av maskinen på egen hånd.</span></li></ol><div class="note"><strong>Husk:</strong> Et klikk betyr ikke automatisk at maskinen er infisert. Det viktige er at IT får undersøkt situasjonen tidlig.</div></div></details>
+   <details class="incident" data-keywords="passord engangskode delt tofaktor mfa bankid pålogging følsomme opplysninger"><summary><span class="summaryIcon warn" aria-hidden="true">••</span><span class="sumText"><strong>Jeg har delt passord eller en engangskode</strong><small>Du har skrevet inn, sendt eller oppgitt påloggingsinformasjon</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="incident-content"><div class="now"><strong>Gjør dette først:</strong> Meld fra umiddelbart. En konto kan sikres raskere når IT får vite hva som har skjedd.</div><h4>Steg for steg</h4><ol class="steps"><li><span><strong>Kontakt IT/sikkerhetsansvarlig straks.</strong> Fortell hvilke tjenester eller kontoer det gjelder, og omtrent når opplysningene ble delt.</span></li><li><span><strong>Ikke godkjenn flere påloggingsforespørsler.</strong> Avvis varsler du ikke selv har startet.</span></li><li><span><strong>Sikre kontoen via en kjent og trygg kanal.</strong> Følg virksomhetens rutine for passordbytte, og bruk den offisielle innloggingssiden – aldri lenken fra den mistenkelige meldingen.</span></li><li><span><strong>Fortell hvis passordet brukes flere steder.</strong> Da kan flere kontoer måtte sikres. IT kan blant annet hjelpe med å avslutte aktive pålogginger.</span></li><li><span><strong>Ikke send selve passordet til IT.</strong> Oppgi hvilken konto som er berørt, men ikke del passord eller engangskoder i meldinger.</span></li></ol><div class="note"><strong>Husk:</strong> Si fra selv om du føler deg flau eller usikker. Å skjule hendelsen kan gjøre det vanskeligere å beskytte kontoen.</div></div></details>
+   <details class="incident" data-keywords="innloggingsvarsel mfa tofaktor 2fa kode godkjenn pålogging konto kompromittert"><summary><span class="summaryIcon" aria-hidden="true">✓?</span><span class="sumText"><strong>Jeg har fått et innloggingsvarsel jeg ikke kjenner igjen</strong><small>En app ber deg godkjenne pålogging du ikke startet</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="incident-content"><div class="now"><strong>Gjør dette først:</strong> Ikke godkjenn forespørselen.</div><h4>Steg for steg</h4><ol class="steps"><li><span><strong>Velg avvis.</strong> Ikke godkjenn selv om det kommer mange varsler eller noen ringer og ber deg gjøre det.</span></li><li><span><strong>Kontroller om du selv prøvde å logge inn.</strong> Hvis ikke, betrakt varselet som mistenkelig.</span></li><li><span><strong>Varsle IT/sikkerhetsansvarlig.</strong> Fortell hvilken tjeneste det gjaldt, og omtrent når varselet kom.</span></li><li><span><strong>Se etter andre tegn.</strong> Har du mottatt varsel om nytt passord, ny enhet eller endrede kontaktopplysninger du ikke kjenner igjen?</span></li><li><span><strong>Følg beskjed om kontosikring.</strong> IT kan vurdere passordbytte, avslutning av økter og videre kontroll.</span></li></ol><div class="note"><strong>Husk:</strong> Mange forespørsler betyr ikke at du må godkjenne til slutt. Du skal bare godkjenne pålogginger du selv har startet.</div></div></details>
+   <details class="incident" data-keywords="telefon oppringning falsk it kundeservice support fjernstyring teamviewer samtale"><summary><span class="summaryIcon" aria-hidden="true">☎</span><span class="sumText"><strong>Jeg har fått en uvanlig telefonhenvendelse</strong><small>Noen utgir seg for å være IT, en kollega eller en leverandør</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="incident-content"><div class="now"><strong>Gjør dette først:</strong> Ikke oppgi koder eller passord, og ikke gi noen fjernstyring av PC-en.</div><h4>Steg for steg</h4><ol class="steps"><li><span><strong>Stopp samtalen ved mistanke.</strong> Du har lov til å si at du må kontrollere henvendelsen først.</span></li><li><span><strong>Ikke stol på nummeret som vises.</strong> Telefonnummer og navn kan forfalskes.</span></li><li><span><strong>Ring opp igjen via en kjent kontakt.</strong> Bruk virksomhetens interne telefonliste eller et tidligere bekreftet nummer.</span></li><li><span><strong>Har du delt noe eller gitt fjernstyring?</strong> Kontakt IT umiddelbart fra en trygg kanal og fortell hva personen fikk tilgang til.</span></li><li><span><strong>Rapporter hendelsen.</strong> Noter tidspunkt, hvilket navn personen brukte, og hva du ble bedt om å gjøre.</span></li></ol><div class="note"><strong>Husk:</strong> Det er helt greit å avslutte en samtale for å kontrollere hvem som ringer. En ekte medarbeider vil forstå dette.</div></div></details>
+   <details class="incident" data-keywords="personopplysninger pasientinformasjon sensitive opplysninger feil mottaker sendt dokument vedlegg epost personvern"><summary><span class="summaryIcon warn" aria-hidden="true">!</span><span class="sumText"><strong>Jeg har sendt personopplysninger til feil mottaker</strong><small>E-post, vedlegg, dokument eller annen informasjon havnet feil</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="incident-content"><div class="now"><strong>Gjør dette først:</strong> Meld fra internt straks, også hvis du tror mottakeren ikke har åpnet informasjonen.</div><h4>Steg for steg</h4><ol class="steps"><li><span><strong>Varsle leder, IT/sikkerhetsansvarlig eller personvernkontakt</strong> gjennom virksomhetens etablerte avviksrutine.</span></li><li><span><strong>Beskriv hendelsen presist.</strong> Når skjedde det, hvilken kanal ble brukt, hvem mottok informasjonen, og hvilke typer opplysninger kan være berørt?</span></li><li><span><strong>Ikke spre opplysningene videre.</strong> Ikke kopier pasient- eller kundedata inn i nye e-poster eller usikrede chatsamtaler for å forklare feilen.</span></li><li><span><strong>Følg instruksjoner for å begrense deling.</strong> Det kan for eksempel bli aktuelt å trekke tilbake tilgang eller kontakte feil mottaker etter en godkjent rutine.</span></li><li><span><strong>La ansvarlige vurdere personvernbruddet.</strong> Virksomheten avgjør videre dokumentasjon og eventuell melding til Datatilsynet.</span></li></ol><div class="note"><strong>Husk:</strong> Du skal ikke selv vurdere om feilen er «alvorlig nok» til å si fra om. Tidlig varsling gjør det lettere å sikre opplysningene.</div></div></details>
+   <details class="incident" data-keywords="faktura betaling konto kontonummer svindel oppgjør bank leverandør endret betalingsinformasjon"><summary><span class="summaryIcon" aria-hidden="true">kr</span><span class="sumText"><strong>Jeg blir bedt om å endre betalingsinformasjon</strong><small>Uventet kontonummer, betalingslenke eller hastekrav</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="incident-content"><div class="now"><strong>Gjør dette først:</strong> Stopp betalingen eller endringen til opplysningene er bekreftet.</div><h4>Steg for steg</h4><ol class="steps"><li><span><strong>Ikke godkjenn en ny konto eller betaling</strong> bare fordi meldingen ser ut til å komme fra en kjent leverandør eller leder.</span></li><li><span><strong>Kontroller via eksisterende rutiner.</strong> Kontakt økonomiavdelingen og leverandøren via tidligere bekreftet telefonnummer eller etablert portal.</span></li><li><span><strong>Vær oppmerksom på press.</strong> Hastefrister, uvanlige unntak og krav om hemmelighold er faresignaler.</span></li><li><span><strong>Meld fra om mistanken.</strong> Varsle økonomiansvarlig og IT/sikkerhetsansvarlig selv om du stoppet betalingen.</span></li><li><span><strong>Hvis du allerede har betalt:</strong> Varsle økonomiavdelingen straks slik at virksomheten raskt kan kontakte banken og forsøke å stanse eller spore overføringen.</span></li></ol><div class="note"><strong>Husk:</strong> Kontroll av kontonummer er en god sikkerhetsrutine, ikke et uttrykk for mistillit til kolleger eller leverandører.</div></div></details>
+   <details class="incident" data-keywords="vedlegg fil program skadevare infeksjon antivirus virus lastet ned åpnet mistenkelig"><summary><span class="summaryIcon warn" aria-hidden="true">⇩</span><span class="sumText"><strong>Jeg har åpnet et mistenkelig vedlegg eller program</strong><small>Noe ble lastet ned, installert eller startet</small></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="incident-content"><div class="now"><strong>Gjør dette først:</strong> Stopp det du holder på med, og kontakt IT/sikkerhetsansvarlig umiddelbart.</div><h4>Steg for steg</h4><ol class="steps"><li><span><strong>Ikke åpne flere filer</strong> og ikke forsøk å teste om programmet fungerer.</span></li><li><span><strong>Beskriv hva du gjorde.</strong> Hvilken fil ble åpnet, hvor kom den fra, og dukket det opp feilmeldinger eller nye vinduer?</span></li><li><span><strong>Kontakt IT raskt.</strong> Oppgi om du installerte noe, ga tillatelser eller så uvanlig aktivitet på PC-en.</span></li><li><span><strong>La IT styre videre tiltak.</strong> Det kan være behov for å isolere enheten fra nettverket; følg instrukser. Ikke slå av eller tilbakestill PC-en på egen hånd.</span></li><li><span><strong>Ikke prøv å skjule hendelsen.</strong> Informasjonen du deler hjelper IT med å undersøke og begrense eventuell skade.</span></li></ol><div class="note"><strong>Husk:</strong> Mange slike hendelser kan håndteres bedre når de oppdages og meldes tidlig.</div></div></details>
+  </div><p class="empty" id="noResults">Fant ingen situasjoner med dette søkeordet. Prøv et annet ord, eller kontakt IT/sikkerhetsansvarlig direkte.</p>
+ </section>
+ <aside class="side" aria-label="Viktig støtteinformasjon">
+  <section class="panel emphasis"><span class="badge">Trygghet først</span><h3>Alle kan gjøre feil</h3><p>Du trenger ikke være sikker på at det har skjedd noe alvorlig for å melde fra. Det viktigste er å si ifra så tidlig som mulig, slik at noen kan hjelpe og begrense eventuell skade.</p><p style="margin-bottom:0;font-weight:750;color:#1c6955">Å si fra er å ta ansvar.</p></section>
+  <section class="panel"><h3>Hvem kontakter jeg?</h3><p><strong>Fylles ut av virksomheten før bruk.</strong> Dette er en demonstrasjon, ikke en aktiv varslingskanal.</p><ul class="contacts"><li><strong>IT / sikkerhetsansvarlig</strong><span>[Navn eller intern funksjon]</span></li><li><strong>Telefon ved hastesaker</strong><span>[Internt nummer / vakttelefon]</span></li><li><strong>Godkjent avvikskanal</strong><span>[Saksportal / «Rapporter phishing»]</span></li><li><strong>Personvernkontakt</strong><span>[Rutine ved personopplysninger]</span></li></ul></section>
+  <section class="panel"><h3>Dette kan du ha klart når du melder fra</h3><ul style="padding-left:19px;margin-bottom:0"><li>Hva som skjedde, og når.</li><li>Hvilken melding, nettside eller konto det gjaldt.</li><li>Hva du eventuelt klikket på, delte eller godkjente.</li><li>Om andre kan være berørt.</li></ul><p style="font-size:12px;margin-top:12px;margin-bottom:0"><strong>Ikke send:</strong> passord, engangskoder eller unødvendige pasient-/kundeopplysninger.</p></section>
+  <section class="panel"><h3>Om dette produktet</h3><p>Et selvstendig digitalt handlingsverktøy utviklet som produkt 2 i DRI119. Veilederen skal støtte, ikke erstatte, virksomhetens sikkerhetsrutiner.</p><p style="font-size:12px;margin:0;color:var(--muted)">Denne siden er lokal. Den sender ikke data, lagrer ikke svar og registrerer ingen hendelser.</p></section>
+ </aside>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>DRI119 · Cybersikkerhet i arbeidshverdagen · Studentprosjekt · Konsept, ikke en godkjent bedriftsrutine</span><span>Faglig bakgrunn: <a href="https://nsm.no/regelverk-og-hjelp/rad-og-anbefalinger/introduksjon/de-fire-kategoriene/" target="_blank" rel="noopener noreferrer">NSM</a> · <a href="https://www.datatilsynet.no/rettigheter-og-plikter/virksomhetenes-plikter/avvik/" target="_blank" rel="noopener noreferrer">Datatilsynet</a></span></div></footer>
+<!-- Utskriften viser et kort handlingskort, ikke all detaljtekst fra nettsiden. -->
+<section class="print-sheet" aria-label="Utskriftsvennlig handlingskort"><div class="print-head"><h1>Hva gjør jeg nå?</h1><p>Enkel handlingsveileder ved mistanke om digitale sikkerhetshendelser</p></div><div class="print-grid">
+ <article class="print-card"><h3>✉ Mistenkelig e-post eller SMS</h3><p>Ikke klikk, svar eller åpne vedlegg. Sjekk avsender via en kjent kanal. Rapporter mistanken gjennom godkjent rutine.</p></article>
+ <article class="print-card"><h3>↗ Klikket på en lenke</h3><p>Stopp videre aktivitet. Ikke skriv inn noe. Kontakt IT straks, og fortell hvilken lenke du åpnet og om du oppga opplysninger.</p></article>
+ <article class="print-card"><h3>● Delt passord eller kode</h3><p>Varsle IT umiddelbart. Avvis ukjente pålogginger. Følg godkjent rutine for å sikre kontoen. Ikke send selve passordet.</p></article>
+ <article class="print-card"><h3>✓? Ukjent innloggingsvarsel</h3><p>Ikke godkjenn. Meld fra om varselet. Følg ITs råd for passordbytte og kontroll av kontoen.</p></article>
+ <article class="print-card"><h3>☎ Uvanlig telefonhenvendelse</h3><p>Ikke gi fra deg koder eller fjernstyring. Avslutt samtalen. Ring tilbake via virksomhetens kjente kontaktnummer.</p></article>
+ <article class="print-card"><h3>! Personopplysninger sendt feil</h3><p>Rapporter internt straks. Beskriv hendelsen uten å spre opplysningene videre. La ansvarlige håndtere avviket.</p></article>
+ <article class="print-card"><h3>kr Mistenkelig betaling</h3><p>Stopp endringen eller betalingen. Bekreft kontonummer via kjent kanal. Er penger overført, varsle økonomi og bank straks.</p></article>
+ <article class="print-card"><h3>⇩ Åpnet mistenkelig fil</h3><p>Stopp videre aktivitet. Meld fra til IT med en gang. Ikke slett spor, slå av eller tilbakestill PC-en uten instrukser.</p></article>
+ </div><div class="print-alert"><strong>Husk:</strong> Alle kan gjøre feil. Si fra tidlig – også hvis du allerede har klikket, delt noe eller godkjent noe. Målet er å begrense skaden, ikke å plassere skyld.</div><div class="print-contacts"><div><strong>IT / sikkerhet:</strong> [Fyll inn navn og telefon]</div><div><strong>Godkjent varslingskanal:</strong> [Fyll inn]</div></div><p class="print-foot">DRI119 – Studentprosjekt. Tilpasses og godkjennes av virksomheten før faktisk bruk. Utfyllende veiledning finnes i den digitale versjonen.</p></section>
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+<script>
+(function(){
+  const cards=Array.from(document.querySelectorAll('.incident'));
+  const search=document.getElementById('search');
+  const visibleCount=document.getElementById('visibleCount');
+  const empty=document.getElementById('noResults');
+  function clean(text){return text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+  function filter(){const needle=clean(search.value.trim());let n=0;
+    cards.forEach(card=>{const matches=!needle||clean(card.dataset.keywords+' '+card.querySelector('summary').innerText+' '+card.querySelector('.incident-content').innerText).includes(needle);card.hidden=!matches;if(matches)n++;});
+    visibleCount.textContent=n+' '+(n===1?'situasjon':'situasjoner')+' tilgjengelig';empty.style.display=n?'none':'block';
+  }
+  search.addEventListener('input',filter);
+  document.getElementById('openAll').addEventListener('click',()=>cards.filter(el=>!el.hidden).forEach(el=>el.open=true));
+  document.getElementById('closeAll').addEventListener('click',()=>cards.forEach(el=>el.open=false));
+  document.getElementById('printBtn').addEventListener('click',()=>window.print());
+})();
+</script>
+</body>
+</html>
